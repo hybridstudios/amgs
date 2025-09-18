@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	
+	<title>AMGS Spreadsheet</title>
+
+	<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.9.0/css/all.min.css" />
+	<link rel="stylesheet" href="amgs.css" />
+
+	<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
+	<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+
+	<script src="calculator-bundle.js"></script>
+
+	<script>
+	jQuery(document).ready(function($){
+		var stickyOffset = $('.sticky').offset().top;
+		$(window).scroll(function(){
+			var sticky = $('.sticky'),
+				scroll = $(window).scrollTop();
+
+			if (scroll >= stickyOffset) {
+				sticky.addClass('fixed');
+			}else{
+				sticky.removeClass('fixed');
+			}
+		});
+		
+		$('[data-toggle="tooltip"]').tooltip(); 
+	});
+	</script>
+</head>
+<body>
+
+<div class="container-fluid hero">
+	<div class="row">
+		<div class="col-12">
+			<img src="logo_amgs.png" class="logo" alt="AMGS Logo" />
+		</div>
+	</div>
+</div>
+
+<div class="form-wrapper">
+	
+	<!-- Form Top: Start -->
+	<div class="form-top sticky">
+		
+		<!-- Header Buttons: Start -->
+		<div class="container button-header" role="group" aria-label="Button group">
+			
+			<div class="stick-inner">
+				
+				<div class="row">
+					<div class="col-12">
+						<div class="button-header-wrapper">
+							<button type="button" class="btn btn-primary calc" title="Calculate">
+								<i class="fas fa-calculator"></i> 
+								Calculate
+							</button>
+							<button type="button" class="btn btn-success print" onclick="javascript:window.print();" title="Print">
+								<i class="fas fa-print"></i> 
+								Print
+							</button>
+							<button type="button" class="btn btn-warning clear" onclick="" title="Clear">
+								<i class="fas fa-trash-alt"></i> 
+								Clear
+							</button>
+							<button type="button" class="btn btn-info test1" title="AZ-UPLC-1">
+								<i class="fas fa-check"></i> 
+								AZ-UPLC-1
+							</button>
+						</div>
+					</div>
+				</div>
+				
+			</div>
+			
+		</div>
+		<!-- Header Buttons: End -->		
+		
+		<!-- Method Number: Start -->
+		<div class="container method-number">
+			
+			<div class="stick-inner">
+				
+				<!-- Section Name: Start -->
+				<div class="row section-name">
+					
+					<div class="col-12">
+						<h2>Method</h2>
+					</div>
+					
+				</div>
+				<!-- Section Name and Greenness Score: End -->
+				
+				<div class="row">
+					<div class="col-12 form-group method-number-item">
+						<label for="method-number-1" class="col-form-label">Method Number:</label>
+						<input type="text" id="method-number-1" readonly="readonly" class="B3 no-validate form-control method-number method-number-1" />
+					</div>
+					<div class="col-12 form-group greenness-score-total-item">
+						<label for="greenness-score-total-1" class="col-form-label">Greenness Score:</label>
+						<input type="text" id="greenness-score-total-1" class="I2 form-control greenness-score-total greenness-score-total-1" readonly="readonly" />
+					</div>
+				</div>
+				
+				<div class="row">
+					<div class="col-4 form-group">
+						<label for="instrument-energy-score-1" class="col-form-label">Instrument Energy Score:</label>
+					</div>
+					<div class="col-4 form-group instrument-energy-score-item">
+						<input type="text" id="instrument-energy-score-1" class="H7 form-control instrument-energy-score-1" placeholder="0" />
+					</div>
+					<div class="col-4 form-group instrument-energy-score-item">
+						<input type="text" id="instrument-energy-score-2" class="I7 form-control instrument-energy-score-2" placeholder="% of greenness score" />
+					</div>
+					
+					<div class="col-4 form-group">
+						<label for="solvent-energy-score-1" class="col-form-label">Solvent Energy Score:</label>
+					</div>
+					<div class="col-4 form-group solvent-energy-score-item">
+						<input type="text" id="solvent-energy-score-1" class="H8 form-control solvent-energy-score-1" placeholder="0" />
+					</div>
+					<div class="col-4 form-group solvent-energy-score-item">
+						<input type="text" id="solvent-energy-score-2" class="I8 form-control solvent-energy-score-2" placeholder="% of greenness score" />
+					</div>
+					
+					<div class="col-4 form-group">
+						<label for="solvent-ehs-score-1" class="col-form-label">Solvent EHS Score:</label>
+					</div>
+					<div class="col-4 form-group solvent-ehs-score-item">
+						<input type="text" id="solvent-ehs-score-1" class="H9 form-control solvent-ehs-score-1" placeholder="0" />
+					</div>
+					<div class="col-4 form-group solvent-ehs-score-item">
+						<input type="text" id="solvent-ehs-score-2" class="I9 form-control solvent-ehs-score-2" placeholder="% of greenness score" />
+					</div>
+					
+				</div>
+			</div>
+			
+		</div>
+		<!-- Method Number and Greenness Score: End -->
+	
+	</div>
+	<!-- Form Top: End -->
+
+	<!-- Method: Start -->
+	<div class="container method">
+		
+		<div class="row form-group method-technique-item">
+			<label for="method-technique-1" class="col-form-label col-sm-4">Technique:</label>
+			<div class="col-sm-8">
+				<select id="method-technique-1" class="D6 required form-control method-technique method-technique-1"></select>
+			</div>
+		</div>
+		
+		<div class="row form-group method-number-of-analytes-of-interest-item">
+			<label for="method-number-of-analytes-of-interest-1" class="col-form-label col-sm-4">Number of analytes of interest:</label>
+			<div class="col-sm-8" data-toggle="tooltip" title="The larger the number of simultaneous analysis, the greener the method">
+				<input type="text" id="method-number-of-analytes-of-interest-1" class="D8 required form-control method-number-of-analytes-of-interest method-number-of-analytes-of-interest-1" />
+			</div>
+		</div>
+		
+		<div class="row form-group method-number-of-injections-for-analysis-item">
+			<label for="method-number-of-injections-for-analysis-1" class="col-form-label col-sm-4">Number of injections/runs for one full analysis:</label>
+			<div class="col-sm-8" data-toggle="tooltip" title="Full analysis includes blanks, standards, SSS, or sensitivity injections">
+				<input type="text" id="method-number-of-injections-for-analysis-1" class="D9 required form-control method-number-of-injections-for-analysis method-number-of-injections-for-analysis-1" />
+			</div>
+		</div>
+		
+	</div>
+	<!-- Method: End -->
+
+	<!-- Instrument Conditions: Start -->
+	<div class="container instrument-conditions">
+		
+		<!-- Section Name: Start -->
+		<div class="row section-name">
+			
+			<div class="col-12">
+				<h2>Instrument Conditions</h2>
+			</div>
+			
+		</div>
+		<!-- Section Name: End -->
+		
+		<!-- Header Calculations: Start -->
+		<div class="row header-calculations">
+			
+			<div class="col-6 form-group instrument-conditions-flow-rate-ml-min-item">
+				<label for="instrument-conditions-flow-rate-ml-min-1" class="col-form-label">Flow Rate (mL/min):</label>
+				<div>
+					<input type="text" id="instrument-conditions-flow-rate-ml-min-1" class="B83 required form-control instrument-conditions-flow-rate-ml-min instrument-conditions-flow-rate-ml-min-1" />
+				</div>
+			</div>
+			
+			<div class="col-6 form-group instrument-conditions-run-time-item">
+				<label for="instrument-conditions-run-time-1" class="col-form-label">Run time (min/injection):</label>
+				<div data-toggle="tooltip" title="Enter the complete inj-to-inj time">
+					<input type="text" id="instrument-conditions-run-time-1" class="D83 required form-control instrument-conditions-run-time instrument-conditions-run-time-1" />
+				</div>
+			</div>
+			
+		</div>
+		<!-- Header Calculations: Start -->
+		
+		<!-- Section Sub Name: Start -->
+		<div class="row section-sub-name">
+			
+			<div class="col-12">
+				<h3>Gradient</h3>
+			</div>
+			
+		</div>
+		<!-- Section Sub Name: End -->
+		
+		<div class="row instrument-conditions-row instrument-conditions-row-heading">
+			<div class="col-4 form-group instrument-conditions-heading heading-1">
+				<label for="instrument-conditions-time-1" class="col-form-label">Time (min)</label>
+			</div>
+			<div class="col-4 form-group instrument-conditions-heading heading-2">
+				<label for="instrument-conditions-a-1" class="col-form-label">%A</label>
+			</div>
+			<div class="col-4 form-group instrument-conditions-heading heading-3">
+				<label for="instrument-conditions-b-1" class="col-form-label">%B</label>
+			</div>
+		</div>
+		
+		<div class="row instrument-conditions-row instrument-conditions-row-1">
+			<div class="col-4 form-group instrument-conditions-time-item">
+				<label class="col-form-label sr-only">Time (min) 1</label>
+				<input type="text" id="instrument-conditions-time-1" class="B88 required form-control instrument-conditions-time instrument-conditions-time-1" />
+			</div>
+			<div class="col-4 form-group instrument-conditions-a-item">
+				<label class="col-form-label sr-only">%A 1</label>
+				<div data-toggle="tooltip" title="Mobile phase must equal 100%">
+					<input type="text" id="instrument-conditions-a-1" class="C88 required form-control percentage instrument-conditions-a instrument-conditions-a-1" />
+				</div>
+			</div>
+			<div class="col-4 form-group instrument-conditions-b-item">
+				<label class="col-form-label sr-only">%B 1</label>
+				<div data-toggle="tooltip" title="Mobile phase must equal 100%">
+					<input type="text" id="instrument-conditions-b-1" class="D88 form-control percentage instrument-conditions-b instrument-conditions-b-1" disabled="disabled" readonly="readonly" />
+				</div>
+			</div>
+		</div>
+		
+		<div class="row instrument-conditions-row instrument-conditions-row-2">
+			<div class="col-4 form-group instrument-conditions-time-item">
+				<label class="col-form-label sr-only">Time (min) 2</label>
+				<input type="text" id="instrument-conditions-time-2" class="B89 form-control instrument-conditions-time instrument-conditions-time-2" />
+			</div>
+			<div class="col-4 form-group instrument-conditions-a-item">
+				<label class="col-form-label sr-only">%A 2</label>
+				<div data-toggle="tooltip" title="Mobile phase must equal 100%">
+					<input type="text" id="instrument-conditions-a-2" class="C89 form-control percentage instrument-conditions-a instrument-conditions-a-2" />
+				</div>
+			</div>
+			<div class="col-4 form-group instrument-conditions-b-item">
+				<label class="col-form-label sr-only">%B 2</label>
+				<div data-toggle="tooltip" title="Mobile phase must equal 100%">
+					<input type="text" id="instrument-conditions-b-2" class="D89 form-control percentage instrument-conditions-b instrument-conditions-b-2" disabled="disabled" readonly="readonly" />
+				</div>
+			</div>
+		</div>
+		
+		<div class="row instrument-conditions-row instrument-conditions-row-3">
+			<div class="col-4 form-group instrument-conditions-time-item">
+				<label class="col-form-label sr-only">Time (min) 3</label>
+				<input type="text" id="instrument-conditions-time-3" class="B90 form-control instrument-conditions-time instrument-conditions-time-3" />
+			</div>
+			<div class="col-4 form-group instrument-conditions-a-item">
+				<label class="col-form-label sr-only">%A 3</label>
+				<div data-toggle="tooltip" title="Mobile phase must equal 100%">
+					<input type="text" id="instrument-conditions-a-3" class="C90 form-control percentage instrument-conditions-a instrument-conditions-a-3" />
+				</div>
+			</div>
+			<div class="col-4 form-group instrument-conditions-b-item">
+				<label class="col-form-label sr-only">%B 3</label>
+				<div data-toggle="tooltip" title="Mobile phase must equal 100%">
+					<input type="text" id="instrument-conditions-b-3" class="D90 form-control percentage instrument-conditions-b instrument-conditions-b-3" disabled="disabled" readonly="readonly" />
+				</div>
+			</div>
+		</div>
+		
+		<div class="row instrument-conditions-row instrument-conditions-row-4">
+			<div class="col-4 form-group instrument-conditions-time-item">
+				<label class="col-form-label sr-only">Time (min) 4</label>
+				<input type="text" id="instrument-conditions-time-4" class="B91 form-control instrument-conditions-time instrument-conditions-time-4" />
+			</div>
+			<div class="col-4 form-group instrument-conditions-a-item">
+				<label class="col-form-label sr-only">%A 4</label>
+				<div data-toggle="tooltip" title="Mobile phase must equal 100%">
+					<input type="text" id="instrument-conditions-a-4" class="C91 form-control percentage instrument-conditions-a instrument-conditions-a-4" />
+				</div>
+			</div>
+			<div class="col-4 form-group instrument-conditions-b-item">
+				<label class="col-form-label sr-only">%B 4</label>
+				<div data-toggle="tooltip" title="Mobile phase must equal 100%">
+					<input type="text" id="instrument-conditions-b-4" class="D91 form-control percentage instrument-conditions-b instrument-conditions-b-4" disabled="disabled" readonly="readonly" />
+				</div>
+			</div>
+		</div>
+		
+		<div class="row instrument-conditions-row instrument-conditions-row-5">
+			<div class="col-4 form-group instrument-conditions-time-item">
+				<label class="col-form-label sr-only">Time (min) 5</label>
+				<input type="text" id="instrument-conditions-time-5" class="B92 form-control instrument-conditions-time instrument-conditions-time-5" />
+			</div>
+			<div class="col-4 form-group instrument-conditions-a-item">
+				<label class="col-form-label sr-only">%A 5</label>
+				<div data-toggle="tooltip" title="Mobile phase must equal 100%">
+					<input type="text" id="instrument-conditions-a-5" class="C92 form-control percentage instrument-conditions-a instrument-conditions-a-5" />
+				</div>
+			</div>
+			<div class="col-4 form-group instrument-conditions-b-item">
+				<label class="col-form-label sr-only">%B 5</label>
+				<div data-toggle="tooltip" title="Mobile phase must equal 100%">
+					<input type="text" id="instrument-conditions-b-5" class="D92 form-control percentage instrument-conditions-b instrument-conditions-b-5" disabled="disabled" readonly="readonly" />
+				</div>
+			</div>
+		</div>
+		
+		<div class="row instrument-conditions-row instrument-conditions-row-6">
+			<div class="col-4 form-group instrument-conditions-time-item">
+				<label class="col-form-label sr-only">Time (min) 6</label>
+				<input type="text" id="instrument-conditions-time-6" class="B93 form-control instrument-conditions-time instrument-conditions-time-6" />
+			</div>
+			<div class="col-4 form-group instrument-conditions-a-item">
+				<label class="col-form-label sr-only">%A 6</label>
+				<div data-toggle="tooltip" title="Mobile phase must equal 100%">
+					<input type="text" id="instrument-conditions-a-6" class="C93 form-control percentage instrument-conditions-a instrument-conditions-a-6" />
+				</div>
+			</div>
+			<div class="col-4 form-group instrument-conditions-b-item">
+				<label class="col-form-label sr-only">%B 6</label>
+				<div data-toggle="tooltip" title="Mobile phase must equal 100%">
+					<input type="text" id="instrument-conditions-b-6" class="D93 form-control percentage instrument-conditions-b instrument-conditions-b-6" disabled="disabled" readonly="readonly" />
+				</div>
+			</div>
+		</div>
+		
+		<div class="row instrument-conditions-row instrument-conditions-row-7">
+			<div class="col-4 form-group instrument-conditions-time-item">
+				<label class="col-form-label sr-only">Time (min) 7</label>
+				<input type="text" id="instrument-conditions-time-7" class="B94 form-control instrument-conditions-time instrument-conditions-time-7" />
+			</div>
+			<div class="col-4 form-group instrument-conditions-a-item">
+				<label class="col-form-label sr-only">%A 7</label>
+				<div data-toggle="tooltip" title="Mobile phase must equal 100%">
+					<input type="text" id="instrument-conditions-a-7" class="C94 form-control percentage instrument-conditions-a instrument-conditions-a-7" />
+				</div>
+			</div>
+			<div class="col-4 form-group instrument-conditions-b-item">
+				<label class="col-form-label sr-only">%B 7</label>
+				<div data-toggle="tooltip" title="Mobile phase must equal 100%">
+					<input type="text" id="instrument-conditions-b-7" class="D94 form-control percentage instrument-conditions-b instrument-conditions-b-7" disabled="disabled" readonly="readonly" />
+				</div>
+			</div>
+		</div>
+		
+		<div class="row instrument-conditions-row instrument-conditions-row-8">
+			<div class="col-4 form-group instrument-conditions-time-item">
+				<label class="col-form-label sr-only">Time (min) 8</label>
+				<input type="text" id="instrument-conditions-time-8" class="B95 form-control instrument-conditions-time instrument-conditions-time-8" />
+			</div>
+			<div class="col-4 form-group instrument-conditions-a-item">
+				<label class="col-form-label sr-only">%A 8</label>
+				<div data-toggle="tooltip" title="Mobile phase must equal 100%">
+					<input type="text" id="instrument-conditions-a-8" class="C95 form-control percentage instrument-conditions-a instrument-conditions-a-8" />
+				</div>
+			</div>
+			<div class="col-4 form-group instrument-conditions-b-item">
+				<label class="col-form-label sr-only">%B 8</label>
+				<div data-toggle="tooltip" title="Mobile phase must equal 100%">
+					<input type="text" id="instrument-conditions-b-8" class="D95 form-control percentage instrument-conditions-b instrument-conditions-b-8" disabled="disabled" readonly="readonly" />
+				</div>
+			</div>
+		</div>
+		
+		<div class="row instrument-conditions-row instrument-conditions-row-9">
+			<div class="col-4 form-group instrument-conditions-time-item">
+				<label class="col-form-label sr-only">Time (min) 9</label>
+				<input type="text" id="instrument-conditions-time-9" class="B96 form-control instrument-conditions-time instrument-conditions-time-9" />
+			</div>
+			<div class="col-4 form-group instrument-conditions-a-item">
+				<label class="col-form-label sr-only">%A 9</label>
+				<div data-toggle="tooltip" title="Mobile phase must equal 100%">
+					<input type="text" id="instrument-conditions-a-9" class="C96 form-control percentage instrument-conditions-a instrument-conditions-a-9" />
+				</div>
+			</div>
+			<div class="col-4 form-group instrument-conditions-b-item">
+				<label class="col-form-label sr-only">%B 9</label>
+				<div data-toggle="tooltip" title="Mobile phase must equal 100%">
+					<input type="text" id="instrument-conditions-b-9" class="D96 form-control percentage instrument-conditions-b instrument-conditions-b-9" disabled="disabled" readonly="readonly" />
+				</div>
+			</div>
+		</div>
+		
+		<div class="row instrument-conditions-row instrument-conditions-row-10">
+			<div class="col-4 form-group instrument-conditions-time-item">
+				<label class="col-form-label sr-only">Time (min) 10</label>
+				<input type="text" id="instrument-conditions-time-10" class="B97 form-control instrument-conditions-time instrument-conditions-time-10" />
+			</div>
+			<div class="col-4 form-group instrument-conditions-a-item">
+				<label class="col-form-label sr-only">%A 10</label>
+				<div data-toggle="tooltip" title="Mobile phase must equal 100%">
+					<input type="text" id="instrument-conditions-a-10" class="C97 form-control percentage instrument-conditions-a instrument-conditions-a-10" />
+				</div>
+			</div>
+			<div class="col-4 form-group instrument-conditions-b-item">
+				<label class="col-form-label sr-only">%B 10</label>
+				<div data-toggle="tooltip" title="Mobile phase must equal 100%">
+					<input type="text" id="instrument-conditions-b-10" class="D97 form-control percentage instrument-conditions-b instrument-conditions-b-10" disabled="disabled" readonly="readonly" />
+				</div>
+			</div>
+		</div>
+		
+	</div>
+	<!-- Instrument Conditions: End -->
+
+	<!-- Mobile Phases Top: Start -->
+	<div class="container mobile-phases-top">
+		
+		<!-- Section Name: Start -->
+		<div class="row section-name">
+			
+			<div class="col-12">
+				<h2>Mobile Phases</h2>
+			</div>
+			
+		</div>
+		<!-- Section Name: End -->
+		
+		<!-- Section Sub Name: Start -->
+		<div class="row section-sub-name">
+			
+			<div class="col-12">
+				<h3>Mobile Phase A</h3>
+			</div>
+			
+		</div>
+		<!-- Section Sub Name: End -->
+		
+		<!-- Solvents: Start -->
+		<div class="row solvents">
+			
+			<!-- Solvent 1: Start -->
+			<div class="col-4 solvent solvent-1">
+				
+				<div class="solvent-header">
+					<label for="standard-top-mobile-phases-solvent-selection-1">
+						<span class="header-label">Solvent 1</span>
+					</label>
+				</div>
+				
+				<div class="form-group solvent-selection-item">
+					<select id="standard-top-mobile-phases-solvent-selection-1" class="C69 required form-control solvent-selection standard-top-solvent-selection mobile-phases-top-solvent-selection-1">
+						<option value="1">DMSO</option>
+						<option value="2">2</option>
+						<option value="3">3</option>
+						<option value="4">4</option>
+					</select>
+				</div>
+				
+				<div class="form-group solvent-percentage-item">
+					<label for="mobile-phases-top-solvent-percentage-1" class="col-form-label">Percent</label>
+					<input type="text" id="mobile-phases-top-solvent-percentage-1" class="D69 required form-control solvent-percentage mobile-phases-top-solvent-percentage-1" placeholder="Percent"  />
+				</div>
+				
+			</div>
+			<!-- Solvent 1: End -->
+			
+			<!-- Solvent 2: Start -->
+			<div class="col-4 solvent solvent-2">
+				
+				<div class="solvent-header">
+					<label for="standard-top-mobile-phases-solvent-selection-2">
+						<span class="header-label">Solvent 2</span>
+					</label>
+				</div>
+				
+				<div class="form-group solvent-selection-item">
+					<select id="standard-top-mobile-phases-solvent-selection-2" class="C70 form-control solvent-selection standard-top-solvent-selection mobile-phases-top-solvent-selection-2">
+						<option value="1">DMSO</option>
+						<option value="2">2</option>
+						<option value="3">3</option>
+						<option value="4">4</option>
+					</select>
+				</div>
+				
+				<div class="form-group solvent-percentage-item">
+					<label for="mobile-phases-top-solvent-percentage-2" class="col-form-label">Percent</label>
+					<input type="text" id="mobile-phases-top-solvent-percentage-2" class="D70 form-control solvent-percentage mobile-phases-top-solvent-percentage-2" placeholder="Percent"  />
+				</div>
+				
+			</div>
+			<!-- Solvent 2: End -->
+			
+			<!-- Solvent 3: Start -->
+			<div class="col-4 solvent solvent-3">
+				
+				<div class="solvent-header">
+					<label for="standard-top-mobile-phases-solvent-selection-3">
+						<span class="header-label">Solvent 3</span>
+					</label>
+				</div>
+				
+				<div class="form-group solvent-selection-item">
+					<select id="standard-top-mobile-phases-solvent-selection-3" class="C71 form-control solvent-selection standard-top-solvent-selection mobile-phases-top-solvent-selection-3">
+						<option value="1">DMSO</option>
+						<option value="2">2</option>
+						<option value="3">3</option>
+						<option value="4">4</option>
+					</select>
+				</div>
+				
+				<div class="form-group solvent-percentage-item">
+					<label for="mobile-phases-top-solvent-percentage-3" class="col-form-label">Percent</label>
+					<input type="text" id="mobile-phases-top-solvent-percentage-3" class="D71 form-control solvent-percentage mobile-phases-top-solvent-percentage-3" placeholder="Percent"  />
+				</div>
+				
+			</div>
+			<!-- Solvent 3: End -->
+			
+		</div>
+		<!-- Solvents: End -->
+	
+	</div>
+	<!-- Mobile Phases Top: End -->
+
+	<!-- Mobile Phases Bottom: Start -->
+	<div class="container mobile-phases-bottom">
+
+		<!-- Section Sub Name: Start -->
+		<div class="row section-sub-name">
+			
+			<div class="col-12">
+				<h3>Mobile Phase B</h3>
+			</div>
+			
+		</div>
+		<!-- Section Sub Name: End -->
+		
+		<!-- Solvent s: Start -->
+		<div class="row solvents">
+			
+			<!-- Solvent 1: Start -->
+			<div class="col-4 solvent solvent-1">
+				
+				<div class="solvent-header">
+					<label for="standard-bottom-standards-solvent-selection-1">
+						<span class="header-label">Solvent 1</span>
+					</label>
+				</div>
+				
+				<div class="form-group solvent-selection-item">
+					<select id="standard-bottom-standards-solvent-selection-1" class="C76 form-control solvent-selection standard-bottom-solvent-selection standards-bottom-solvent-selection-1">
+						<option value="1">DMSO</option>
+						<option value="2">2</option>
+						<option value="3">3</option>
+						<option value="4">4</option>
+					</select>
+				</div>
+				
+				<div class="form-group solvent-percentage-item">
+					<label for="standards-bottom-solvent-percentage-1" class="col-form-label">Percent</label>
+					<input type="text" id="standards-bottom-solvent-percentage-1" class="D76 form-control solvent-percentage standards-bottom-solvent-percentage-1" placeholder="Percent"  />
+				</div>
+				
+			</div>
+			<!-- Solvent 1: End -->
+			
+			<!-- Solvent 2: Start -->
+			<div class="col-4 solvent solvent-2">
+				
+				<div class="solvent-header">
+					<label for="standard-bottom-standards-solvent-selection-2">
+						<span class="header-label">Solvent 2</span>
+					</label>
+				</div>
+				
+				<div class="form-group solvent-selection-item">
+					<select id="standard-bottom-standards-solvent-selection-2" class="C77 form-control solvent-selection standard-bottom-solvent-selection standards-bottom-solvent-selection-2">
+						<option value="1">DMSO</option>
+						<option value="2">2</option>
+						<option value="3">3</option>
+						<option value="4">4</option>
+					</select>
+				</div>
+				
+				<div class="form-group solvent-percentage-item">
+					<label for="standards-bottom-solvent-percentage-2" class="col-form-label">Percent</label>
+					<input type="text" id="standards-bottom-solvent-percentage-2" class="D77 form-control solvent-percentage standards-bottom-solvent-percentage-2" placeholder="Percent" />
+				</div>
+				
+			</div>
+			<!-- Solvent 2: End -->
+			
+			<!-- Solvent 3: Start -->
+			<div class="col-4 solvent solvent-3">
+				
+				<div class="solvent-header">
+					<label for="standard-bottom-standards-solvent-selection-3">
+						<span class="header-label">Solvent 3</span>
+					</label>
+				</div>
+				
+				<div class="form-group solvent-selection-item">
+					<select id="standard-bottom-standards-solvent-selection-3" class="C78 form-control solvent-selection standard-bottom-solvent-selection standards-bottom-solvent-selection-3">
+						<option value="1">DMSO</option>
+						<option value="2">2</option>
+						<option value="3">3</option>
+						<option value="4">4</option>
+					</select>
+				</div>
+				
+				<div class="form-group solvent-percentage-item">
+					<label for="standards-bottom-solvent-percentage-3" class="col-form-label">Percent</label>
+					<input type="text" id="standards-bottom-solvent-percentage-3" class="D78 form-control solvent-percentage standards-bottom-solvent-percentage-3" placeholder="Percent" />
+				</div>
+				
+			</div>
+			<!-- Solvent 3: End -->
+			
+		</div>
+		<!-- Solvents: End -->
+	
+	</div>
+	<!-- Mobile Phases Bottom: End -->
+
+	<!-- Sample: Start -->
+	<div class="container sample">
+		
+		<!-- Section Name: Start -->
+		<div class="row section-name">
+			
+			<div class="col-12">
+				<h2>Sample</h2>
+			</div>
+			
+		</div>
+		<!-- Section Name: End -->
+		
+		<!-- Section Sub Name: Start -->
+		<div class="row section-sub-name">
+			
+			<div class="col-12">
+				<h3>Sample Diluent</h3>
+			</div>
+			
+		</div>
+		<!-- Section Sub Name: End -->
+		
+		<!-- Header Calculations: Start -->
+		<div class="row header-calculations">
+			
+			<div class="col-6 form-group sample-prep-volume-ml-item">
+				<label for="sample-prep-volume-ml-1" class="col-form-label">Sample prep volume (mL):</label>
+				<input type="text" id="sample-prep-volume-ml-1" class="D34 required form-control sample-prep-volume-ml sample-prep-volume-ml-1"  />
+			</div>
+			
+			<div class="col-6 form-group number-of-sample-preps-item">
+				<label for="number-of-sample-preps-1" class="col-form-label">Number of sample preps:</label>
+				<input type="text" id="number-of-sample-preps-1" class="D35 required form-control number-of-sample-preps number-of-sample-preps-1"  />
+			</div>
+			
+		</div>
+		<!-- Header Calculations: Start -->
+		
+		<!-- Solvents: Start -->
+		<div class="row solvents">
+			
+			<!-- Solvent 1: Start -->
+			<div class="col-4 solvent solvent-1">
+				
+				<div class="solvent-header">
+					<label for="sample-solvent-selection-1">
+						<span class="header-label">Solvent 1</span>
+					</label>
+				</div>
+				
+				<div class="form-group solvent-selection-item">
+					<select id="sample-solvent-selection-1" class="C39 required form-control solvent-selection sample-solvent-selection-1">
+						<option value="1">Acetonitrile</option>
+						<option value="2">2</option>
+						<option value="3">3</option>
+						<option value="4">4</option>
+					</select>
+				</div>
+				
+				<div class="form-group solvent-percentage-item">
+					<label for="sample-solvent-percentage-1" class="col-form-label">Percent</label>
+					<input type="text" id="sample-solvent-percentage-1" class="D39 required form-control solvent-percentage sample-solvent-percentage-1" placeholder="Percent"  />
+				</div>
+				
+			</div>
+			<!-- Solvent 1: End -->
+			
+			<!-- Solvent 2: Start -->
+			<div class="col-4 solvent solvent-2">
+				
+				<div class="solvent-header">
+					<label for="sample-solvent-selection-2">
+						<span class="header-label">Solvent 2</span>
+					</label>
+				</div>
+				
+				<div class="form-group solvent-selection-item">
+					<select id="sample-solvent-selection-2" class="C40 form-control solvent-selection sample-solvent-selection-2">
+						<option value="1">Acetonitrile</option>
+						<option value="2">2</option>
+						<option value="3">3</option>
+						<option value="4">4</option>
+					</select>
+				</div>
+				
+				<div class="form-group solvent-percentage-item">
+					<label for="sample-solvent-percentage-2" class="col-form-label">Percent</label>
+					<input type="text" id="sample-solvent-percentage-2" class="D40 form-control solvent-percentage sample-solvent-percentage-2" placeholder="Percent"  />
+				</div>
+				
+			</div>
+			<!-- Solvent 2: End -->
+			
+			<!-- Solvent 3: Start -->
+			<div class="col-4 solvent solvent-3">
+				
+				<div class="solvent-header">
+					<label for="sample-solvent-selection-3">
+						<span class="header-label">Solvent 3</span>
+					</label>
+				</div>
+				
+				<div class="form-group solvent-selection-item">
+					<select id="sample-solvent-selection-3" class="C41 form-control solvent-selection sample-solvent-selection-3">
+						<option value="1">Acetonitrile</option>
+						<option value="2">2</option>
+						<option value="3">3</option>
+						<option value="4">4</option>
+					</select>
+				</div>
+				
+				<div class="form-group solvent-percentage-item">
+					<label for="sample-solvent-percentage-3" class="col-form-label">Percent</label>
+					<input type="text" id="sample-solvent-percentage-3" class="D41 form-control solvent-percentage sample-solvent-percentage-3" placeholder="Percent"  />
+				</div>
+				
+			</div>
+			<!-- Solvent 3: End -->
+
+		</div>
+		<!-- Solvents: End -->
+		
+	</div>
+	<!-- Sample: End -->
+
+	<!-- Standards Top: Start -->
+	<div class="container standards-top">
+		
+		<!-- Section Name: Start -->
+		<div class="row section-name">
+			
+			<div class="col-12">
+				<h2>Standards</h2>
+			</div>
+			
+		</div>
+		<!-- Section Name: End -->
+		
+		<!-- Section Sub Name: Start -->
+		<div class="row section-sub-name">
+			
+			<div class="col-12">
+				<h3>Stock Standard Diluent</h3>
+			</div>
+			
+		</div>
+		<!-- Section Sub Name: End -->
+		
+		<!-- Header Calculations: Start -->
+		<div class="row header-calculations">
+			
+			<div class="col-6 form-group stock-standard-prep-volume-ml-item">
+				<label for="standard-top-stock-standard-prep-ml-1" class="col-form-label">Stock standard prep volume (mL):</label>
+				<input type="text" id="standard-top-stock-standard-prep-ml-1" class="D12 form-control stock-standard-prep-volume-ml standard-top-stock-standard-prep-volume-ml-1"  />
+			</div>
+			
+			<div class="col-6 form-group standard-top-number-of-stock-standard-preps-item">
+				<label for="standard-top-number-of-stock-standard-preps-1" class="col-form-label">Number of stock standard preps:</label>
+				<input type="text" id="standard-top-number-of-stock-standard-preps-1" class="D13 form-control number-of-stock-standard-preps standard-top-number-of-stock-standard-preps-1"  />
+			</div>
+			
+		</div>
+		<!-- Header Calculations: Start -->
+		
+		<!-- Solvents: Start -->
+		<div class="row solvents">
+			
+			<!-- Solvent 1: Start -->
+			<div class="col-4 solvent solvent-1">
+				<div class="solvent-header">
+					<label for="standard-top-standards-solvent-selection-1">
+						<span class="header-label">Solvent 1</span>
+					</label>
+				</div>
+				
+				<div class="form-group solvent-selection-item">
+					<select id="standard-top-standards-solvent-selection-1" class="C17 form-control solvent-selection standard-top-solvent-selection standards-top-solvent-selection-1">
+						<option value="1">Acetonitrile</option>
+						<option value="2">2</option>
+						<option value="3">3</option>
+						<option value="4">4</option>
+					</select>
+				</div>
+				
+				<div class="form-group solvent-percentage-item">
+					<label for="standards-top-solvent-percentage-1" class="col-form-label">Percent</label>
+					<input type="text" id="standards-top-solvent-percentage-1" class="D17 form-control solvent-percentage standards-top-solvent-percentage-1" placeholder="Percent"  />
+				</div>
+			</div>
+			<!-- Solvent 1: End -->
+		
+			<!-- Solvent 2: Start -->
+			<div class="col-4 solvent solvent-2">
+				
+				<div class="solvent-header">
+					<label for="standards-top-solvent-selection-2">
+						<span class="header-label">Solvent 2</span>
+					</label>
+				</div>
+				
+				<div class="form-group solvent-selection-item">
+					<select id="standards-top-solvent-selection-2" class="C18 form-control solvent-selection standards-top-solvent-selection-2">
+						<option value="1">Acetonitrile</option>
+						<option value="2">2</option>
+						<option value="3">3</option>
+						<option value="4">4</option>
+					</select>
+				</div>
+				
+				<div class="form-group solvent-percentage-item">
+					<label for="standards-top-solvent-percentage-2" class="col-form-label">Percent</label>
+					<input type="text" id="standards-top-solvent-percentage-2" class="D18 form-control solvent-percentage standards-top-solvent-percentage-2" placeholder="Percent"  />
+				</div>
+				
+			</div>
+			<!-- Solvent 2: End -->
+		
+			<!-- Solvent 3: Start -->
+			<div class="col-4 solvent solvent-3">
+				
+				<div class="solvent-header">
+					<label for="standards-top-solvent-selection-3">
+						<span class="header-label">Solvent 3</span>
+					</label>
+				</div>
+				
+				<div class="form-group solvent-selection-item">
+					<select id="standards-top-solvent-selection-3" class="C19 form-control solvent-selection standards-top-solvent-selection-3">
+						<option value="1">Acetonitrile</option>
+						<option value="2">2</option>
+						<option value="3">3</option>
+						<option value="4">4</option>
+					</select>
+				</div>
+				
+				<div class="form-group solvent-percentage-item">
+					<label for="standards-top-solvent-percentage-3" class="col-form-label">Percent</label>
+					<input type="text" id="standards-top-solvent-percentage-3" class="D19 form-control solvent-percentage standards-top-solvent-percentage-3" placeholder="Percent"  />
+				</div>
+				
+			</div>
+			<!-- Solvent 3: End -->
+
+		</div>
+		<!-- Solvents: End -->
+		
+	</div>
+	<!-- Standards Top: End -->
+
+	<!-- Standards Bottom: Start -->
+	<div class="container standards-bottom">
+		
+		<!-- Section Sub Name: Start -->
+		<div class="row section-sub-name">
+			
+			<div class="col-12">
+				<h3>Standard Diluent</h3>
+			</div>
+			
+		</div>
+		<!-- Section Sub Name: End -->
+		
+		<!-- Header Calculations: Start -->
+		<div class="row header-calculations">
+			
+			<div class="col-6 form-group standard-bottom-working-standard-prep-volume-item">
+				<label for="standard-bottom-stock-standard-prep-ml-1" class="col-form-label">Working Standard prep volume (mL):</label>
+				<input type="text" id="standard-bottom-stock-standard-prep-ml-1" class="D23 form-control working-standard-prep-volume standard-bottom-working-standard-prep-volume-1"  />
+			</div>
+			
+			<div class="col-6 form-group standard-bottom-number-of-working-standard-preps-item">
+				<label for="standard-bottom-number-of-stock-standard-preps-1" class="col-form-label">Number of stock standard preps:</label>
+				<input type="text" id="standard-bottom-number-of-stock-standard-preps-1" class="D24 form-control number-of-working-standard-preps standard-bottom-number-of-working-standard-preps-1"  />
+			</div>
+			
+		</div>
+		<!-- Header Calculations: Start -->
+		
+		<!-- Solvents: Start -->
+		<div class="row solvents">
+			
+			<!-- Solvent 1: Start -->
+			<div class="col-4 solvent solvent-1">
+				<div class="solvent-header">
+					<label for="standard-bottom-standards-solvent-selection-1">
+						<span class="header-label">Solvent 1</span>
+					</label>
+				</div>
+				
+				<div class="form-group solvent-selection-item">
+					<select id="standard-bottom-standards-solvent-selection-1" class="C28 form-control solvent-selection standard-bottom-solvent-selection standards-bottom-solvent-selection-1">
+						<option value="1">Acetonitrile</option>
+						<option value="2">2</option>
+						<option value="3">3</option>
+						<option value="4">4</option>
+					</select>
+				</div>
+				
+				<div class="form-group solvent-percentage-item">
+					<label for="standards-bottom-solvent-percentage-1" class="col-form-label">Percent</label>
+					<input type="text" id="standards-bottom-solvent-percentage-1" class="D28 form-control solvent-percentage standards-bottom-solvent-percentage-1" placeholder="Percent"  />
+				</div>
+				
+			</div>
+			<!-- Solvent 1: End -->
+			
+			<!-- Solvent 2: Start -->
+			<div class="col-4 solvent solvent-2">
+				
+				<div class="solvent-header">
+					<label for="standards-bottom-solvent-selection-2">
+						<span class="header-label">Solvent 2</span>
+					</label>
+				</div>
+				
+				<div class="form-group solvent-selection-item">
+					<select id="standards-bottom-solvent-selection-2" class="C29 form-control solvent-selection standards-bottom-solvent-selection-2">
+						<option value="1">Acetonitrile</option>
+						<option value="2">2</option>
+						<option value="3">3</option>
+						<option value="4">4</option>
+					</select>
+				</div>
+				
+				<div class="form-group solvent-percentage-item">
+					<label for="standards-bottom-solvent-percentage-2" class="col-form-label">Percent</label>
+					<input type="text" id="standards-bottom-solvent-percentage-2" class="D29 form-control solvent-percentage standards-bottom-solvent-percentage-2" placeholder="Percent"  />
+				</div>
+				
+			</div>
+			<!-- Solvent 2: End -->
+			
+			<!-- Solvent 3: Start -->
+			<div class="col-4 solvent solvent-3">
+				
+				<div class="solvent-header">
+					<label for="standards-bottom-solvent-selection-3">
+						<span class="header-label">Solvent 3</span>
+					</label>
+				</div>
+				
+				<div class="form-group solvent-selection-item">
+					<select id="standards-bottom-solvent-selection-3" class="C30 form-control solvent-selection standards-bottom-solvent-selection-3">
+						<option value="1">Acetonitrile</option>
+						<option value="2">2</option>
+						<option value="3">3</option>
+						<option value="4">4</option>
+					</select>
+				</div>
+				
+				<div class="form-group solvent-percentage-item">
+					<label for="standards-bottom-solvent-percentage-3" class="col-form-label">Percent</label>
+					<input type="text" id="standards-bottom-solvent-percentage-3" class="C30 form-control solvent-percentage standards-bottom-solvent-percentage-3" placeholder="Percent"  />
+				</div>
+			
+			</div>
+		</div>
+		<!-- Solvents: End -->
+
+	</div>
+	<!-- Standards Bottom: End -->
+
+
+	<!-- SST: Start -->
+	<div class="container sst">
+		
+		<!-- Section Name: Start -->
+		<div class="row section-name">
+			
+			<div class="col-12">
+				<h2>SST</h2>
+			</div>
+			
+		</div>
+		<!-- Section Name: End -->
+		
+		<!-- Section Sub Name: Start -->
+		<div class="row section-sub-name">
+			
+			<div class="col-12">
+				<h3>SST Diluent</h3>
+			</div>
+			
+		</div>
+		<!-- Section Sub Name: End -->
+		
+		<!-- Header Calculations: Start -->
+		<div class="row header-calculations">
+			
+			<div class="col-6 form-group sst-prep-volume-ml-item">
+				<label for="sst-prep-volume-ml-1" class="col-form-label">SST prep volume (mL):</label>
+				<input type="text" id="sst-prep-volume-ml-1" class="D45 form-control sst-prep-volume-ml stock-standard-prep-ml-1"  />
+			</div>
+			
+			<div class="col-6 form-group number-of-sst-preps-item">
+				<label for="number-of-sst-preps-1" class="col-form-label">Number of SST preps:</label>
+				<input type="text" id="number-of-sst-preps-1" class="D46 form-control number-of-sst-preps number-of-sst-preps-1"  />
+			</div>
+			
+		</div>
+		<!-- Header Calculations: Start -->
+		
+		<!-- Solvents: Start -->
+		<div class="row solvents">
+			
+			<!-- Solvent 1: Start -->
+			<div class="col-4 solvent solvent-1">
+				
+				<div class="solvent-header">
+					<label for="sst-solvent-selection-1">
+						<span class="header-label">Solvent 1</span>
+					</label>
+				</div>
+				
+				<div class="form-group solvent-selection-item">
+					<select id="sst-solvent-selection-1" class="C50 form-control solvent-selection sst-solvent-selection-1">
+						<option value="1">Acetonitrile</option>
+						<option value="2">2</option>
+						<option value="3">3</option>
+						<option value="4">4</option>
+					</select>
+				</div>
+				
+				<div class="form-group solvent-percentage-item">
+					<label for="sst-solvent-percentage-1" class="col-form-label">Percent</label>
+					<input type="text" id="sst-solvent-percentage-1" class="D50 form-control solvent-percentage sst-solvent-percentage-1" placeholder="Percent"  />
+				</div>
+				
+			</div>
+			<!-- Solvent 1: End -->
+			
+			<!-- Solvent 2: Start -->
+			<div class="col-4 solvent solvent-2">
+				
+				<div class="solvent-header">
+					<label for="sst-solvent-selection-2">
+						<span class="header-label">Solvent 2</span>
+					</label>
+				</div>
+				
+				<div class="form-group solvent-selection-item">
+					<select id="sst-solvent-selection-2" class="C51 form-control solvent-selection sst-solvent-selection-2">
+						<option value="1">Acetonitrile</option>
+						<option value="2">2</option>
+						<option value="3">3</option>
+						<option value="4">4</option>
+					</select>
+				</div>
+				
+				<div class="form-group solvent-percentage-item">
+					<label for="sst-solvent-percentage-2" class="col-form-label">Percent</label>
+					<input type="text" id="sst-solvent-percentage-2" class="D51 form-control solvent-percentage sst-solvent-percentage-2" placeholder="Percent"  />
+				</div>
+				
+			</div>
+			<!-- Solvent 2: End -->
+			
+			<!-- Solvent 3: Start -->
+			<div class="col-4 solvent solvent-3">
+				
+				<div class="solvent-header">
+					<label for="sst-solvent-selection-3">
+						<span class="header-label">Solvent 3</span>
+					</label>
+				</div>
+				
+				<div class="form-group solvent-selection-item">
+					<select id="sst-solvent-selection-3" class="C52 form-control solvent-selection sst-solvent-selection-3">
+						<option value="1">Acetonitrile</option>
+						<option value="2">2</option>
+						<option value="3">3</option>
+						<option value="4">4</option>
+					</select>
+				</div>
+				
+				<div class="form-group solvent-percentage-item">
+					<label for="sst-solvent-percentage-3" class="col-form-label">Percent</label>
+					<input type="text" id="sst-solvent-percentage-3" class="D52 form-control solvent-percentage sst-solvent-percentage-3" placeholder="Percent"  />
+				</div>
+				
+			</div>
+			<!-- Solvent 3: End -->
+
+		</div>
+		<!-- Solvents: End -->
+	
+	</div>
+	<!-- SST: End -->
+
+	<!-- Sensitivity: Start -->
+	<div class="container sensitivity">
+		
+		<!-- Section Name: Start -->
+		<div class="row section-name">
+			
+			<div class="col-12">
+				<h2>Sensitivity</h2>
+			</div>
+			
+		</div>
+		<!-- Section Name: End -->
+		
+		<!-- Section Sub Name: Start -->
+		<div class="row section-sub-name">
+			
+			<div class="col-12">
+				<h3>Sensitivity Soin Diluent</h3>
+			</div>
+			
+		</div>
+		<!-- Section Sub Name: End -->
+		
+		<!-- Header Calculations: Start -->
+		<div class="row header-calculations">
+			
+			<div class="col-6 form-group sensitivity-soin-prep-volume-ml-item">
+				<label for="sensitivity-soin-prep-ml-1" class="col-form-label">Sensitivity Soin prep volume (mL):</label>
+				<input type="text" id="sensitivity-soin-prep-ml-1" class="D56 form-control sensitivity-soin-prep-ml sensitivity-soin-prep-ml-1"  />
+			</div>
+			
+			<div class="col-6 form-group number-of-sensitivity-soin-preps-item">
+				<label for="number-of-sensitivity-soin-preps-1" class="col-form-label">Number of Sensitivity Soin preps:</label>
+				<input type="text" id="number-of-sensitivity-soin-preps-1" class="D57 form-control number-of-sensitivity-soin-preps number-of-sensitivity-soin-preps-1"  />
+			</div>
+			
+		</div>
+		<!-- Header Calculations: Start -->
+		
+		<!-- Solvents: Start -->
+		<div class="row solvents">
+			
+			<!-- Solvent 1: Start -->
+			<div class="col-4 solvent solvent-1">
+				
+				<div class="solvent-header">
+					<label for="sensitivity-soin-solvent-selection-1">
+						<span class="header-label">Solvent 1</span>
+					</label>
+				</div>
+				
+				<div class="form-group solvent-selection-item">
+					<select id="sensitivity-soin-solvent-selection-1" class="C61 form-control solvent-selection sensitivity-soin-solvent-selection-1">
+						<option value="1">Acetonitrile</option>
+						<option value="2">2</option>
+						<option value="3">3</option>
+						<option value="4">4</option>
+					</select>
+				</div>
+				
+				<div class="form-group solvent-percentage-item">
+					<label for="sensitivity-soin-solvent-percentage-1" class="col-form-label">Percent</label>
+					<input type="text" id="sensitivity-soin-solvent-percentage-1" class="D61 form-control solvent-percentage sensitivity-soin-solvent-percentage-1" placeholder="Percent"  />
+				</div>
+				
+			</div>
+			<!-- Solvent 1: End -->
+			
+			<!-- Solvent 2: Start -->
+			<div class="col-4 solvent solvent-2">
+				
+				<div class="solvent-header">
+					<label for="sensitivity-soin-solvent-selection-2">
+						<span class="header-label">Solvent 2</span>
+					</label>
+				</div>
+				
+				<div class="form-group solvent-selection-item">
+					<select id="sensitivity-soin-solvent-selection-2" class="C62 form-control solvent-selection sensitivity-soin-solvent-selection-2">
+						<option value="1">Acetonitrile</option>
+						<option value="2">2</option>
+						<option value="3">3</option>
+						<option value="4">4</option>
+					</select>
+				</div>
+				
+				<div class="form-group solvent-percentage-item">
+					<label for="sensitivity-soin-solvent-percentage-2" class="col-form-label">Percent</label>
+					<input type="text" id="sensitivity-soin-solvent-percentage-2" class="D62 form-control solvent-percentage sensitivity-soin-solvent-percentage-2" placeholder="Percent"  />
+				</div>
+				
+			</div>
+			<!-- Solvent 2: End -->
+			
+			<!-- Solvent 3: Start -->
+			<div class="col-4 solvent solvent-3">
+				
+				<div class="solvent-header">
+					<label for="sensitivity-soin-solvent-selection-3">
+						<span class="header-label">Solvent 3</span>
+					</label>
+				</div>
+				
+				<div class="form-group solvent-selection-item">
+					<select id="sensitivity-soin-solvent-selection-3" class="C63 form-control solvent-selection sensitivity-soin-solvent-selection-3">
+						<option value="1">Acetonitrile</option>
+						<option value="2">2</option>
+						<option value="3">3</option>
+						<option value="4">4</option>
+					</select>
+				</div>
+				
+				<div class="form-group solvent-percentage-item">
+					<label for="sensitivity-soin-solvent-percentage-3" class="col-form-label">Percent</label>
+					<input type="text" id="sensitivity-soin-solvent-percentage-3" class="D63 form-control solvent-percentage sensitivity-soin-solvent-percentage-3" placeholder="Percent"  />
+				</div>
+				
+			</div>
+			<!-- Solvent 3: End -->
+
+		</div>
+		<!-- Solvents: End -->
+	
+	</div>
+	<!-- Sensitivity: End -->
+
+
+</div>
+</body>
+</html>
